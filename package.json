@@ -1,0 +1,297 @@
+{
+  "name": "vscode-space",
+  "displayName": "VS Code Space Sim",
+  "description": "Interactive N-Body gravity simulation with Barnes-Hut algorithm right in your VS Code explorer. Watch celestial bodies orbit, collide, and merge in real-time!",
+  "version": "1.0.0",
+  "publisher": "KilloWatts",
+  "author": {
+    "name": "Keshav Madhav"
+  },
+  "license": "MIT",
+  "icon": "resources/icon.png",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Visualization",
+    "Other"
+  ],
+  "keywords": [
+    "simulation",
+    "n-body",
+    "gravity",
+    "space",
+    "physics",
+    "barnes-hut",
+    "astronomy",
+    "planets",
+    "solar-system",
+    "galaxy",
+    "interactive",
+    "canvas",
+    "webview",
+    "explorer"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Keshav-Madhav/vs-code-space"
+  },
+  "homepage": "https://github.com/Keshav-Madhav/vs-code-space#readme",
+  "bugs": {
+    "url": "https://github.com/Keshav-Madhav/vs-code-space/issues"
+  },
+  "galleryBanner": {
+    "color": "#0a0a1a",
+    "theme": "dark"
+  },
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "views": {
+      "explorer": [
+        {
+          "type": "webview",
+          "id": "vsCodeSpace.simulationView",
+          "name": "Space Simulation",
+          "visibility": "visible",
+          "contextualTitle": "N-Body Simulation"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "vsCodeSpace.pause",
+        "title": "Pause",
+        "icon": "$(debug-pause)",
+        "category": "Space"
+      },
+      {
+        "command": "vsCodeSpace.play",
+        "title": "Play",
+        "icon": "$(debug-start)",
+        "category": "Space"
+      },
+      {
+        "command": "vsCodeSpace.reset",
+        "title": "Reset Simulation",
+        "category": "Space"
+      },
+      {
+        "command": "vsCodeSpace.timeScaleUp",
+        "title": "Speed Up (+1x)",
+        "icon": "$(arrow-right)",
+        "category": "Space"
+      },
+      {
+        "command": "vsCodeSpace.timeScaleDown",
+        "title": "Slow Down (-1x)",
+        "icon": "$(arrow-left)",
+        "category": "Space"
+      },
+      {
+        "command": "vsCodeSpace.presetSolarSystem",
+        "title": "Preset: Solar System",
+        "category": "Space"
+      },
+      {
+        "command": "vsCodeSpace.presetBinary",
+        "title": "Preset: Binary Stars",
+        "category": "Space"
+      },
+      {
+        "command": "vsCodeSpace.presetThreeBody",
+        "title": "Preset: Three Body",
+        "category": "Space"
+      },
+      {
+        "command": "vsCodeSpace.presetGalaxy",
+        "title": "Preset: Galaxy",
+        "category": "Space"
+      },
+      {
+        "command": "vsCodeSpace.presetCollision",
+        "title": "Preset: Collision",
+        "category": "Space"
+      },
+      {
+        "command": "vsCodeSpace.presetRing",
+        "title": "Preset: Ring",
+        "category": "Space"
+      },
+      {
+        "command": "vsCodeSpace.presetCluster",
+        "title": "Preset: Cluster (1000 bodies)",
+        "category": "Space"
+      },
+      {
+        "command": "vsCodeSpace.spawnMenu",
+        "title": "Spawn Body",
+        "icon": "$(add)",
+        "category": "Space"
+      },
+      {
+        "command": "vsCodeSpace.spawnPlanet",
+        "title": "🪐 Planet (Small, Light)",
+        "category": "Space"
+      },
+      {
+        "command": "vsCodeSpace.spawnStar",
+        "title": "⭐ Star (Medium, Hot)",
+        "category": "Space"
+      },
+      {
+        "command": "vsCodeSpace.spawnGiant",
+        "title": "🔴 Giant (Large, Heavy)",
+        "category": "Space"
+      },
+      {
+        "command": "vsCodeSpace.spawnBlackHole",
+        "title": "⚫ Black Hole (Massive)",
+        "category": "Space"
+      },
+      {
+        "command": "vsCodeSpace.spawnAsteroid",
+        "title": "🪨 Asteroid (Tiny)",
+        "category": "Space"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "vsCodeSpace.timeScaleDown",
+          "when": "view == vsCodeSpace.simulationView",
+          "group": "navigation@1"
+        },
+        {
+          "command": "vsCodeSpace.pause",
+          "when": "view == vsCodeSpace.simulationView && !vsCodeSpace.isPaused",
+          "group": "navigation@2"
+        },
+        {
+          "command": "vsCodeSpace.play",
+          "when": "view == vsCodeSpace.simulationView && vsCodeSpace.isPaused",
+          "group": "navigation@2"
+        },
+        {
+          "command": "vsCodeSpace.timeScaleUp",
+          "when": "view == vsCodeSpace.simulationView",
+          "group": "navigation@3"
+        },
+        {
+          "command": "vsCodeSpace.spawnMenu",
+          "when": "view == vsCodeSpace.simulationView",
+          "group": "navigation@4"
+        },
+        {
+          "command": "vsCodeSpace.reset",
+          "when": "view == vsCodeSpace.simulationView",
+          "group": "1_actions"
+        },
+        {
+          "command": "vsCodeSpace.presetSolarSystem",
+          "when": "view == vsCodeSpace.simulationView",
+          "group": "3_presets"
+        },
+        {
+          "command": "vsCodeSpace.presetBinary",
+          "when": "view == vsCodeSpace.simulationView",
+          "group": "3_presets"
+        },
+        {
+          "command": "vsCodeSpace.presetThreeBody",
+          "when": "view == vsCodeSpace.simulationView",
+          "group": "3_presets"
+        },
+        {
+          "command": "vsCodeSpace.presetGalaxy",
+          "when": "view == vsCodeSpace.simulationView",
+          "group": "3_presets"
+        },
+        {
+          "command": "vsCodeSpace.presetCollision",
+          "when": "view == vsCodeSpace.simulationView",
+          "group": "3_presets"
+        },
+        {
+          "command": "vsCodeSpace.presetRing",
+          "when": "view == vsCodeSpace.simulationView",
+          "group": "3_presets"
+        },
+        {
+          "command": "vsCodeSpace.presetCluster",
+          "when": "view == vsCodeSpace.simulationView",
+          "group": "3_presets"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "vsCodeSpace.pause",
+          "when": "!vsCodeSpace.isPaused"
+        },
+        {
+          "command": "vsCodeSpace.play",
+          "when": "vsCodeSpace.isPaused"
+        },
+        {
+          "command": "vsCodeSpace.reset"
+        },
+        {
+          "command": "vsCodeSpace.timeScaleUp"
+        },
+        {
+          "command": "vsCodeSpace.timeScaleDown"
+        },
+        {
+          "command": "vsCodeSpace.presetSolarSystem"
+        },
+        {
+          "command": "vsCodeSpace.presetBinary"
+        },
+        {
+          "command": "vsCodeSpace.presetThreeBody"
+        },
+        {
+          "command": "vsCodeSpace.presetGalaxy"
+        },
+        {
+          "command": "vsCodeSpace.presetCollision"
+        },
+        {
+          "command": "vsCodeSpace.presetRing"
+        },
+        {
+          "command": "vsCodeSpace.presetCluster"
+        },
+        {
+          "command": "vsCodeSpace.spawnMenu"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run package",
+    "compile": "webpack",
+    "watch": "webpack --watch",
+    "package": "webpack --mode production --devtool hidden-source-map",
+    "compile-tests": "tsc -p . --outDir out",
+    "watch-tests": "tsc -p . -w --outDir out",
+    "pretest": "npm run compile-tests && npm run compile && npm run lint",
+    "lint": "eslint src",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/vscode": "~1.85.0",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "22.x",
+    "typescript-eslint": "^8.46.3",
+    "eslint": "^9.39.1",
+    "typescript": "^5.9.3",
+    "ts-loader": "^9.5.4",
+    "webpack": "^5.102.1",
+    "webpack-cli": "^6.0.1",
+    "@vscode/test-cli": "^0.0.12",
+    "@vscode/test-electron": "^2.5.2"
+  }
+}

@@ -1,0 +1,31 @@
+node_modules/
+out/
+dist/
+build/
+.DS_Store
+.vscode/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.env
+.env.*
+coverage/
+Space-Simulation-HTML-CSS-JS/
+*.log
+*.lock
+*.tgz
+.cache/
+.idea/
+*.local
+.next/
+.sass-cache/
+*.swp
+*.swo
+*.bak
+# OS generated
+Thumbs.db
+Desktop.ini
+# VS Code Extension Packaging
+.vsix/
+.vscode-test/
+.vscode-test-insiders/

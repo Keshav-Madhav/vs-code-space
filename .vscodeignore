@@ -1,0 +1,37 @@
+# VS Code / Development
+.vscode/**
+.vscode-test/**
+.vscode-test.*
+out/**
+node_modules/**
+src/**
+
+# Config files
+.gitignore
+.yarnrc
+webpack.config.js
+tsconfig.json
+eslint.config.mjs
+vsc-extension-quickstart.md
+explorer-drawer-guide.md
+
+# Source maps and TypeScript
+**/*.map
+**/*.ts
+!**/*.d.ts
+
+# Reference project (not part of extension)
+Space-Simulation-HTML-CSS-JS/**
+
+# Large/unused icon files (keep only icon.png)
+resources/vscode-space-icon-bw.png
+resources/vscode-space-icons.png
+resources/icon-bw-512.png
+resources/icon-color-512.png
+
+# Package files
+*.vsix
+
+# OS files
+.DS_Store
+Thumbs.db
