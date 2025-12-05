@@ -1,5 +1,5 @@
 {
-  "name": "vscode-space",
+  "name": "vscode-space-sim",
   "displayName": "VS Code Space Sim",
   "description": "Interactive N-Body gravity simulation with Barnes-Hut algorithm right in your VS Code explorer. Watch celestial bodies orbit, collide, and merge in real-time!",
   "version": "1.0.0",

@@ -1,6 +1,6 @@
 # VSCode Space 🌌
 
-[![Visual Studio Marketplace Version](https://img.shields.io/visual-studio-marketplace/v/KilloWatts.vscode-space?style=flat-square&label=VS%20Code%20Marketplace&logo=visual-studio-code)](https://marketplace.visualstudio.com/items?itemName=KilloWatts.vscode-space)
+[![Visual Studio Marketplace Version](https://img.shields.io/visual-studio-marketplace/v/KilloWatts.vscode-space-sim?style=flat-square&label=VS%20Code%20Marketplace&logo=visual-studio-code)](https://marketplace.visualstudio.com/items?itemName=KilloWatts.vscode-space-sim)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](https://opensource.org/licenses/MIT)
 [![GitHub Stars](https://img.shields.io/github/stars/Keshav-Madhav/vs-code-space?style=flat-square&logo=github)](https://github.com/Keshav-Madhav/vs-code-space/stargazers)
 
